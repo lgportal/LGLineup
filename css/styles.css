@@ -504,6 +504,150 @@ button { font-family: inherit; cursor: pointer; }
   margin-bottom: 6px;
 }
 
+/* Mobile Vertical Slide Sheet (Segmented exactly like PowerPoint) */
+.mslide-sheet {
+  background: var(--lg-white);
+  border: 1px solid var(--lg-light-3);
+  border-radius: 12px;
+  padding: 16px 12px 20px;
+  box-shadow: 0 4px 18px rgba(26, 26, 26, 0.05);
+}
+
+.mslide-header {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.mslide-title {
+  font-family: "LG EI Headline", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--lg-black);
+  margin: 0;
+}
+
+.mslide-dmx-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--lg-mid-3);
+}
+
+.mslide-dmx-legend img {
+  height: 15px;
+  width: auto;
+}
+
+.mslide-seg {
+  margin-bottom: 20px;
+}
+
+.mslide-seg:last-child {
+  margin-bottom: 0;
+}
+
+.mslide-seg-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #CFCFCF;
+  margin-bottom: 12px;
+}
+
+.mslide-bar {
+  width: 4px;
+  height: 14px;
+  background: #EE3832;
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+
+.mslide-seg-title {
+  font-family: "LG EI Headline", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--lg-black);
+  margin: 0;
+}
+
+.mslide-seg-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 10px;
+}
+
+.mslide-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 6px 10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.mslide-item.has-link:active,
+.mslide-item.has-link:hover {
+  border-color: var(--lg-red);
+  background: rgba(234, 25, 23, 0.03);
+}
+
+.mslide-stickers {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  pointer-events: none;
+}
+
+.mslide-dmx {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  z-index: 5;
+  height: 15px;
+  width: auto;
+}
+
+.mslide-specs {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--lg-mid-2);
+  margin-bottom: 3px;
+  text-align: center;
+}
+
+.mslide-name {
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--lg-black);
+  margin-top: 2px;
+}
+
+.mslide-sub {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--lg-mid-2);
+  margin-top: 1px;
+}
+
+.mslide-item.has-link .mslide-name::after {
+  content: " ↗";
+  font-size: 10px;
+  color: var(--lg-red);
+}
+
 .content {
   padding: 10px 16px 20px;
   flex: 1;

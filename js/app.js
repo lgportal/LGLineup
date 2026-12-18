@@ -23,8 +23,7 @@
 
   let state = {
     catId: 'tv',
-    mode: isMobileViewport() ? 'grid' : 'slide',
-    userPickedMode: false,
+    mode: 'slide',
     filter: 'all',
     search: '',
   };
@@ -188,6 +187,54 @@
     const sl = cat.slide169;
     const total = countProducts(cat);
     const linked = countLinked(cat);
+
+    if (isMobileViewport()) {
+      const mobileSegs = cat.sections.map(sec => {
+        const items = sec.products.filter(matchesFilter);
+        if (!items.length) return '';
+        const itemsHtml = items.map(p => {
+          const stickersHtml = p.stickers && p.stickers.length
+            ? `<div class="mslide-stickers">${p.stickers.map(st => `<img class="sticker-badge" src="${STICKER_SRC[st]}" alt="${STICKER_ALT[st]}">`).join('')}</div>`
+            : '';
+          const dmxHtml = p.dmx ? `<img class="mslide-dmx" src="assets/stickers/dmx.png" alt="ĐMX">` : '';
+          const specsHtml = p.specs && p.specs.length
+            ? `<div class="mslide-specs">${p.specs.map(sp => `<span>${esc(sp)}</span>`).join(' · ')}</div>`
+            : '';
+          const nameMain = esc(p.name[0] || '');
+          const nameSub = p.name.length > 1 ? `<span class="mslide-sub">${esc(p.name.slice(1).join(' · '))}</span>` : '';
+          const inner = `${dmxHtml}${stickersHtml}${renderStageGrid(p)}${specsHtml}<div class="mslide-name">${nameMain}${nameSub}</div>`;
+          return p.link
+            ? `<a class="mslide-item has-link" href="${esc(p.link)}" data-viewer-url="${esc(p.link)}" data-viewer-name="${esc(p.name.join(' '))}">${inner}</a>`
+            : `<div class="mslide-item no-link">${inner}</div>`;
+        }).join('');
+        return `
+          <section class="mslide-seg">
+            <div class="mslide-seg-head">
+              <span class="mslide-bar"></span>
+              <h3 class="mslide-seg-title">${esc(sec.title)}</h3>
+            </div>
+            <div class="mslide-seg-grid">${itemsHtml}</div>
+          </section>
+        `;
+      }).join('');
+
+      $content.innerHTML = `
+        <div class="slide-frame-outer">
+          <div class="slide-filter-bar">
+            ${renderFilterPills(cat)}
+            <span style="font-size:11.5px;color:var(--lg-mid-2);"><strong>${total}</strong> model · <strong>${linked}</strong> link</span>
+          </div>
+          <div class="mslide-sheet">
+            <div class="mslide-header">
+              <h2 class="mslide-title">${esc(cat.title)}</h2>
+              ${sl.hasDmx ? '<div class="mslide-dmx-legend"><img src="assets/stickers/dmx.png" alt="DMX"><span>* Chỉ có ở DMX</span></div>' : ''}
+            </div>
+            ${mobileSegs || '<div class="empty-state"><h3>Chưa có dữ liệu sản phẩm</h3></div>'}
+          </div>
+        </div>
+      `;
+      return;
+    }
 
     if (state.filter !== 'all') {
       const filteredSecs = cat.sections.map(sec => ({ title: sec.title, items: sec.products.filter(matchesFilter) }));
@@ -425,14 +472,13 @@
     if (filterBtn) { state.filter = filterBtn.getAttribute('data-filter'); render(); }
   });
 
-  $btnSlide.addEventListener('click', () => { state.mode = 'slide'; state.userPickedMode = true; state.search = ''; $searchInput.value = ''; render(); });
-  $btnGrid.addEventListener('click', () => { state.mode = 'grid'; state.userPickedMode = true; render(); });
+  $btnSlide.addEventListener('click', () => { state.mode = 'slide'; state.search = ''; $searchInput.value = ''; render(); });
+  $btnGrid.addEventListener('click', () => { state.mode = 'grid'; render(); });
   let lastMobile = isMobileViewport();
   window.addEventListener('resize', () => {
     const nowMobile = isMobileViewport();
     if (nowMobile !== lastMobile) {
       lastMobile = nowMobile;
-      if (!state.userPickedMode) state.mode = nowMobile ? 'grid' : 'slide';
       render();
     }
   });
