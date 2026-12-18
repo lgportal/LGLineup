@@ -54,9 +54,7 @@
     const el = document.getElementById(id);
     if (!el) return;
     el.hidden = true;
-    if (document.getElementById('ecoModal').hidden && document.getElementById('compareModal').hidden) {
-      document.body.style.overflow = '';
-    }
+    document.body.style.overflow = '';
   }
 
   /* =========================================================================
@@ -184,8 +182,7 @@
           <ul class="eco-spec-list">${topSpecs}</ul>
           <div class="eco-card-actions">
             ${p.link ? `<a class="eco-btn-primary" href="${esc(p.link)}" data-viewer-url="${esc(p.link)}" data-viewer-name="${esc(p.name[0])}">Xem trên LG.com</a>` : '<span class="eco-btn-disabled">Chưa có link</span>'}
-            <button type="button" class="eco-btn-ghost" data-eco-swap="${slot.id}" title="Xem gợi ý khác phù hợp">↻ Đổi mẫu</button>
-            <button type="button" class="eco-btn-ghost" data-eco-compare="${slot.catId}" data-eco-models="${esc(top3Codes)}" title="So sánh Top 3 mẫu gợi ý">⚖️ So sánh</button>
+            <button type="button" class="eco-btn-ghost" data-eco-swap="${slot.id}" title="Xem gợi ý khác phù hợp">↻ Đổi mẫu khác</button>
           </div>
         </div>
       `;
@@ -245,136 +242,6 @@
   }
 
   /* =========================================================================
-     2. SIDE-BY-SIDE MODEL COMPARISON (Official LG.com/vn Specs)
-     ========================================================================= */
-  let cmpState = {
-    catId: 'tv',
-    selected: [], // up to 4 model keys (p.name[0])
-    diffOnly: false,
-  };
-
-  function defaultCompareFor(catId) {
-    const list = allProductsOf(catId);
-    // Pick top 3 HOT/NEW models that have official specs
-    const ranked = [...list].sort((a, b) => {
-      const sa = (a.stickers.includes('hot') ? 3 : 0) + (a.stickers.includes('new2026') || a.stickers.includes('new') ? 2 : 0) + (getSpec(a) && Object.keys(getSpec(a).specs || {}).length ? 4 : 0);
-      const sb = (b.stickers.includes('hot') ? 3 : 0) + (b.stickers.includes('new2026') || b.stickers.includes('new') ? 2 : 0) + (getSpec(b) && Object.keys(getSpec(b).specs || {}).length ? 4 : 0);
-      return sb - sa;
-    });
-    return ranked.slice(0, 3).map(p => p.name[0].trim());
-  }
-
-  function cleanSpecKey(k) {
-    return k.replace(/^[A-ZÀ-Ỹ\s()&]+\s*-\s*/u, '').trim();
-  }
-
-  function renderCompare() {
-    const $body = document.getElementById('compareBody');
-    const cats = DATA.filter(c => c.sections.length > 0);
-    const list = allProductsOf(cmpState.catId);
-    if (!cmpState.selected.length) cmpState.selected = defaultCompareFor(cmpState.catId);
-
-    const chosen = cmpState.selected
-      .map(code => list.find(p => p.name[0].trim() === code))
-      .filter(Boolean);
-
-    // Build unified normalized spec rows across chosen models
-    const keyOrder = [];
-    const normalizedPerModel = chosen.map(p => {
-      const sp = getSpec(p);
-      const map = {};
-      if (sp && sp.specs) {
-        for (const [rawK, v] of Object.entries(sp.specs)) {
-          const ck = cleanSpecKey(rawK);
-          if (!map[ck]) {
-            map[ck] = v;
-            if (!keyOrder.includes(ck)) keyOrder.push(ck);
-          }
-        }
-      }
-      return map;
-    });
-
-    const specRows = keyOrder.map(k => {
-      const vals = normalizedPerModel.map(m => m[k] || 'Chưa xác định');
-      const unique = new Set(vals);
-      const isDiff = unique.size > 1;
-      if (cmpState.diffOnly && !isDiff) return '';
-      return `
-        <tr class="${isDiff ? 'cmp-row-diff' : ''}">
-          <th>${esc(k)}</th>
-          ${vals.map(v => `<td class="${v === 'Chưa xác định' ? 'cmp-na' : ''}">${esc(v)}</td>`).join('')}
-        </tr>
-      `;
-    }).join('');
-
-    const slotSelectors = [0, 1, 2, 3].map(slotIdx => {
-      const cur = cmpState.selected[slotIdx] || '';
-      const opts = list.map(p => {
-        const code = p.name[0].trim();
-        const tag = (p.stickers || []).length ? ` [${p.stickers.map(s => STICKER_LABEL[s] || s).join('/')}]` : '';
-        return `<option value="${esc(code)}"${code === cur ? ' selected' : ''}>${esc(code)}${esc(tag)} — ${esc(p.subcat)}</option>`;
-      }).join('');
-      return `
-        <div class="cmp-select-box">
-          <label>Model ${slotIdx + 1}${slotIdx >= 2 ? ' (tùy chọn)' : ''}</label>
-          <select data-cmp-slot="${slotIdx}">
-            <option value="">-- Không chọn --</option>
-            ${opts}
-          </select>
-        </div>
-      `;
-    }).join('');
-
-    $body.innerHTML = `
-      <div class="cmp-toolbar">
-        <div class="cmp-cat-tabs">
-          ${cats.map(c => `<button type="button" class="cmp-cat-tab${cmpState.catId === c.id ? ' active' : ''}" data-cmp-cat="${c.id}">${esc(c.name)}</button>`).join('')}
-        </div>
-        <label class="cmp-diff-toggle">
-          <input type="checkbox" id="cmpDiffCheck"${cmpState.diffOnly ? ' checked' : ''}>
-          <span>Chỉ hiện thông số khác biệt</span>
-        </label>
-      </div>
-
-      <div class="cmp-selectors">${slotSelectors}</div>
-
-      ${chosen.length >= 2 ? `
-        <div class="cmp-table-wrap">
-          <table class="cmp-table">
-            <thead>
-              <tr>
-                <th class="cmp-corner">Thông số kỹ thuật<br><small>Nguồn: LG.com/vn</small></th>
-                ${chosen.map(p => {
-                  const sp = getSpec(p);
-                  const badges = (p.stickers || []).map(st => `<span class="eco-tag eco-tag--${st}">${STICKER_LABEL[st] || st}</span>`).join('');
-                  return `
-                    <th class="cmp-prod-th">
-                      <div class="cmp-th-badges">${badges}</div>
-                      ${renderThumb(p)}
-                      <div class="cmp-th-code">${esc(p.name[0])}</div>
-                      <div class="cmp-th-sub">${esc(p.subcat)}</div>
-                      <div class="cmp-th-price">${sp && sp.price ? fmtPrice(sp.price) : 'Chưa công bố giá'}</div>
-                      ${p.link ? `<a class="eco-btn-primary cmp-th-btn" href="${esc(p.link)}" data-viewer-url="${esc(p.link)}" data-viewer-name="${esc(p.name[0])}">Xem trên LG.com</a>` : ''}
-                    </th>
-                  `;
-                }).join('')}
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th>Tên đầy đủ (LG.com)</th>
-                ${chosen.map(p => { const sp = getSpec(p); return `<td>${esc(sp && sp.title ? sp.title : p.name.join(' '))}</td>`; }).join('')}
-              </tr>
-              ${specRows || '<tr><td colspan="5" style="text-align:center;padding:20px;color:var(--lg-mid-2);">Không có thông số khác biệt hoặc các model chưa có bảng thông số trên LG.com/vn.</td></tr>'}
-            </tbody>
-          </table>
-        </div>
-      ` : '<div class="empty-state">Hãy chọn ít nhất 2 model ở trên để bắt đầu so sánh.</div>'}
-    `;
-  }
-
-  /* =========================================================================
      EVENT WIRING
      ========================================================================= */
   document.getElementById('btnOpenEco').addEventListener('click', () => {
@@ -382,28 +249,12 @@
     openModal('ecoModal');
   });
 
-  document.getElementById('btnOpenCompare').addEventListener('click', () => {
-    // Sync compare category with active slide category if available
-    const hash = window.location.hash;
-    if (hash.startsWith('#cat=')) {
-      const cid = hash.slice(5);
-      if (DATA.some(c => c.id === cid && c.sections.length > 0)) {
-        cmpState.catId = cid;
-        cmpState.selected = defaultCompareFor(cid);
-      }
-    }
-    renderCompare();
-    openModal('compareModal');
-  });
-
   document.addEventListener('click', e => {
     const closeBtn = e.target.closest('[data-close-modal]');
     if (closeBtn) { closeModal(closeBtn.getAttribute('data-close-modal')); return; }
 
-    // Click backdrop of addon modal to close
     if (e.target.classList.contains('addon-modal')) { closeModal(e.target.id); return; }
 
-    // Ecosystem controls
     const homeBtn = e.target.closest('[data-eco-home]');
     if (homeBtn) { ecoState.homeType = homeBtn.getAttribute('data-eco-home'); ecoState.altIndex = {}; renderEcosystem(); return; }
 
@@ -425,48 +276,11 @@
       renderEcosystem();
       return;
     }
-
-    const ecoCmpBtn = e.target.closest('[data-eco-compare]');
-    if (ecoCmpBtn) {
-      cmpState.catId = ecoCmpBtn.getAttribute('data-eco-compare');
-      cmpState.selected = ecoCmpBtn.getAttribute('data-eco-models').split('|').filter(Boolean);
-      cmpState.diffOnly = false;
-      closeModal('ecoModal');
-      renderCompare();
-      openModal('compareModal');
-      return;
-    }
-
-    // Compare controls
-    const cmpCatBtn = e.target.closest('[data-cmp-cat]');
-    if (cmpCatBtn) {
-      cmpState.catId = cmpCatBtn.getAttribute('data-cmp-cat');
-      cmpState.selected = defaultCompareFor(cmpState.catId);
-      renderCompare();
-      return;
-    }
-  });
-
-  document.addEventListener('change', e => {
-    if (e.target.matches('[data-cmp-slot]')) {
-      const idx = +e.target.getAttribute('data-cmp-slot');
-      const val = e.target.value;
-      const next = [...cmpState.selected];
-      next[idx] = val;
-      cmpState.selected = next.filter(Boolean);
-      renderCompare();
-      return;
-    }
-    if (e.target.id === 'cmpDiffCheck') {
-      cmpState.diffOnly = e.target.checked;
-      renderCompare();
-    }
   });
 
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') {
-      if (!document.getElementById('compareModal').hidden) closeModal('compareModal');
-      else if (!document.getElementById('ecoModal').hidden) closeModal('ecoModal');
+    if (e.key === 'Escape' && !document.getElementById('ecoModal').hidden) {
+      closeModal('ecoModal');
     }
   });
 })();
