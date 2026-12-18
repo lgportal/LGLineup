@@ -19,14 +19,18 @@
     'may-lanh': '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="8" rx="2"/><path d="M6 17c0 1.5-1 2.5-1 3.5M12 17c0 1.5-1 2.5-1 3.5M18 17c0 1.5-1 2.5-1 3.5"/></svg>',
   };
 
+  const isMobileViewport = () => window.matchMedia('(max-width: 860px)').matches;
+
   let state = {
     catId: 'tv',
-    mode: 'slide',
+    mode: isMobileViewport() ? 'grid' : 'slide',
+    userPickedMode: false,
     filter: 'all',
     search: '',
   };
 
   const $folders = document.getElementById('folderList');
+  const $mobileCatStrip = document.getElementById('mobileCatStrip');
   const $content = document.getElementById('mainContent');
   const $topbarTitle = document.getElementById('topbarTitle');
   const $backBtn = document.getElementById('backHomeBtn');
@@ -97,6 +101,13 @@
         </button>
       `;
     }).join('');
+
+    if ($mobileCatStrip) {
+      $mobileCatStrip.innerHTML = DATA.map(cat => {
+        const active = state.catId === cat.id ? ' active' : '';
+        return `<button type="button" class="mcat-pill${active}" data-cat="${esc(cat.id)}">${CAT_ICON[cat.id] || ''}<span>${esc(cat.name)}</span></button>`;
+      }).join('');
+    }
   }
 
   function imgCropStyle(c) {
@@ -279,13 +290,16 @@
           ${renderFilterPills(cat)}
           <span style="font-size:12px;color:var(--lg-mid-2);"><strong>${total}</strong> model · <strong>${linked}</strong> model có link LG.com</span>
         </div>
-        <div class="slide-canvas" data-cat="${esc(cat.id)}">
-          <div class="slide-top-title">${esc(cat.title)}</div>
-          ${dmxLegendHtml}
-          ${linesHtml}
-          ${headersHtml}
-          ${productsHtml}
-          ${emptyHtml}
+        <div class="mobile-slide-hint">↔ Vuốt ngang để xem toàn bộ slide 16:9 hoặc chuyển sang <strong>Dạng Lưới</strong></div>
+        <div class="slide-scroll-wrap">
+          <div class="slide-canvas" data-cat="${esc(cat.id)}">
+            <div class="slide-top-title">${esc(cat.title)}</div>
+            ${dmxLegendHtml}
+            ${linesHtml}
+            ${headersHtml}
+            ${productsHtml}
+            ${emptyHtml}
+          </div>
         </div>
         <div class="slide-caption-bar">
           <span>Hiển thị đúng bố cục <strong>16:9</strong> từ PowerPoint gốc · Chọn sticker ở trên để lọc nổi bật sản phẩm</span>
@@ -296,7 +310,8 @@
   }
 
   function renderStageGrid(p) {
-    const maxW = 165, maxH = 140;
+    const mobile = isMobileViewport();
+    const maxW = mobile ? 128 : 165, maxH = mobile ? 108 : 140;
     let w = maxW, h = w / p.ar;
     if (h > maxH) { h = maxH; w = h * p.ar; }
     const elsHtml = p.els.map(el => {
@@ -410,8 +425,17 @@
     if (filterBtn) { state.filter = filterBtn.getAttribute('data-filter'); render(); }
   });
 
-  $btnSlide.addEventListener('click', () => { state.mode = 'slide'; state.search = ''; $searchInput.value = ''; render(); });
-  $btnGrid.addEventListener('click', () => { state.mode = 'grid'; render(); });
+  $btnSlide.addEventListener('click', () => { state.mode = 'slide'; state.userPickedMode = true; state.search = ''; $searchInput.value = ''; render(); });
+  $btnGrid.addEventListener('click', () => { state.mode = 'grid'; state.userPickedMode = true; render(); });
+  let lastMobile = isMobileViewport();
+  window.addEventListener('resize', () => {
+    const nowMobile = isMobileViewport();
+    if (nowMobile !== lastMobile) {
+      lastMobile = nowMobile;
+      if (!state.userPickedMode) state.mode = nowMobile ? 'grid' : 'slide';
+      render();
+    }
+  });
   $backBtn.addEventListener('click', () => selectCategory('tv'));
   document.getElementById('brandHomeBtn').addEventListener('click', () => selectCategory('tv'));
   document.getElementById('topbarBrandBtn').addEventListener('click', () => selectCategory('tv'));
