@@ -110,6 +110,11 @@
       if (/w6|g6|c6|qned90|micro rgb|s95ar|stage501|lfd61|lfb61|f58|gr-x257|lsi63|wt2517|f2520|f2515|ldt14|a9t-ultra|ms3032/i.test(text)) score += 22;
     }
 
+    // Explicit flagship / house / villa hero priority: F53EGR for Refrigerator
+    if (p.catId === 'tu-lanh' && p.name[0].trim().toUpperCase() === 'F53EGR') {
+      if (tier === 'flagship' || homeType === 'house' || homeType === 'villa') score += 45;
+    }
+
     return score;
   }
 
