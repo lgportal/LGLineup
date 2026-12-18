@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LG Product Lineup 2026 — Thư viện Sản phẩm LG</title>
+  <link rel="stylesheet" href="css/styles.css?v=8">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Danh mục ngành hàng LG">
+      <div class="sidebar-brand">
+        <button type="button" class="brand-home-trigger" id="brandHomeBtn" title="Mặc định: TV">
+          <img class="brand-logo" src="assets/brand/LGE_Logo_HeritageRed_Grey_RGB.png" alt="LG">
+        </button>
+        <button type="button" class="sidebar-close" id="sidebarClose" aria-label="Đóng menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="sidebar-label">DANH MỤC SẢN PHẨM</div>
+      <nav class="folder-list" id="folderList"></nav>
+      <div class="sidebar-footer">
+        <img class="slogan-img" src="assets/brand/LGE_Electronics_Slogan_Horizontal_Mono_Black_RGB.png" alt="Life's Good.">
+      </div>
+    </aside>
+
+    <div class="backdrop" id="backdrop"></div>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="topbar-brand-btn" id="topbarBrandBtn" title="Về trang mặc định (TV)">
+            <img src="assets/brand/LGE_Logo_HeritageRed_Grey_RGB.png" alt="LG" class="topbar-brand-logo">
+          </button>
+          <button type="button" class="drawer-toggle-btn" id="mobileMenuBtn" aria-label="Mở danh mục ngành hàng">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+            <span>Danh mục ngành hàng</span>
+          </button>
+          <button type="button" class="back-home-btn" id="backHomeBtn" style="display:none;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            <span>Về TV</span>
+          </button>
+          <span class="topbar-divider"></span>
+          <h1 class="topbar-title" id="topbarTitle">DÒNG TV LG 2026</h1>
+        </div>
+
+        <div class="topbar-right">
+          <div class="view-toggle" role="group" aria-label="Chế độ hiển thị">
+            <button type="button" class="vt-btn active" id="btnSlideView" title="Hiển thị chuẩn tỉ lệ 16:9 như PowerPoint">
+              <span>📑</span><span>Chuẩn Slide 16:9</span>
+            </button>
+            <button type="button" class="vt-btn" id="btnGridView" title="Hiển thị dạng lưới để lọc/tra cứu">
+              <span>🔲</span><span>Dạng Lưới</span>
+            </button>
+          </div>
+          <div class="search-box">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="search" id="searchInput" placeholder="Tìm model...">
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent"></main>
+    </div>
+  </div>
+
+  <!-- Fullscreen In-Tab Product Viewer Modal -->
+  <div class="viewer-modal" id="viewerModal" role="dialog" aria-modal="true" aria-label="Xem sản phẩm LG.com" hidden>
+    <div class="viewer-topbar">
+      <div class="viewer-left">
+        <button type="button" class="viewer-back-btn" id="viewerBackBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span>QUAY VỀ</span>
+        </button>
+        <div class="viewer-meta">
+          <span class="viewer-model" id="viewerModel">MODEL</span>
+          <span class="viewer-url" id="viewerUrl">lg.com/vn</span>
+        </div>
+      </div>
+      <div class="viewer-right">
+        <a class="viewer-ext-btn" id="viewerExtLink" href="#" target="_blank" rel="noopener noreferrer" title="Mở trang này ở tab ngoài nếu trang bị chặn nhúng">
+          <span>Mở tab ngoài ↗</span>
+        </a>
+      </div>
+    </div>
+    <div class="viewer-body">
+      <div class="viewer-loading" id="viewerLoading">Đang tải trang sản phẩm LG.com...</div>
+      <iframe id="viewerFrame" class="viewer-frame" title="Trang sản phẩm LG.com"></iframe>
+    </div>
+  </div>
+
+  <script src="js/data.js?v=8"></script>
+  <script src="js/app.js?v=8"></script>
+</body>
+</html>
