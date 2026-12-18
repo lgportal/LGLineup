@@ -124,12 +124,21 @@
 
     // Tier matching
     const isFlagship = /oled evo|w6|g6|c6|micro rgb|s95ar|sg10ty|instaview|washtower|f53egr|f56bg|f2520|f2515|truesteam|a9t-ultra/i.test(text) || price >= 35000000;
-    const isValue = /nano|qned70|s20a|s30a|s60t|ngăn đá trên|lồng đứng|fb1209|ms2032|vk8320|grab|mini|budslite/i.test(text) || (price > 0 && price <= 14000000);
+    const isValue = /nano|qned70|s20a|s30a|s60t|lồng đứng|fb1209|ms2032|vk8320|grab|mini|budslite/i.test(text) || (p.catId !== 'tu-lanh' && price > 0 && price <= 14000000);
     const isMid = !isFlagship && !isValue;
 
     if (tier === 'flagship') score += isFlagship ? 32 : (isMid ? 10 : -8);
     else if (tier === 'balanced') score += isMid ? 26 : (isFlagship ? 16 : 8);
     else if (tier === 'value') score += isValue ? 32 : (isMid ? 12 : -10);
+
+    // Refrigerator value-tier rule: still prefer modern French Door (F40/F50/F51/F56BG/F56BGA) or Bottom Freezer over basic Top Freezer
+    if (p.catId === 'tu-lanh') {
+      if (/ngăn đá trên/i.test(p.subcat)) score -= 35;
+      if (tier === 'value') {
+        if (/f40bg|f50bg|f51eg|f56bg|f56bga/i.test(text)) score += 42;
+        else if (/ngăn đá dưới/i.test(p.subcat)) score += 38;
+      }
+    }
 
     // Home size / household capacity matching
     if (homeType === 'apt') {
