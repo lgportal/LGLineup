@@ -220,6 +220,26 @@
       if (/w6|g6|c6|qned90|micro rgb|s95ar|stage501|lfd61|lfb61|f58|gr-x257|lsi63|wt2517|rx best|f2520|f2515|ldt14|a9t-ultra|ms3032|wpshb/i.test(text)) score += 22;
     }
 
+    // Explicit TV tier rules: Value -> OLED B6, Balanced -> OLED evo C6, Flagship -> OLED evo G6 / W6
+    if (p.catId === 'tv') {
+      const code = p.name[0].trim().toUpperCase();
+      if (tier === 'value') {
+        if (code === 'LG OLED B6') score += 70;
+        else if (code === 'LG OLED B6E') score += 45;
+      } else if (tier === 'balanced') {
+        if (code === 'LG OLED EVO C6') score += 75;
+        else if (code === 'LG OLED B6') score += 30;
+      } else if (tier === 'flagship') {
+        if (homeType === 'villa') {
+          if (code === 'LG OLED EVO W6') score += 80;
+          else if (code === 'LG OLED EVO G6') score += 72;
+        } else {
+          if (code === 'LG OLED EVO G6') score += 80;
+          else if (code === 'LG OLED EVO W6') score += 72;
+        }
+      }
+    }
+
     // Explicit flagship / house / villa hero priority: F53EGR for Refrigerator
     if (p.catId === 'tu-lanh' && p.name[0].trim().toUpperCase() === 'F53EGR') {
       if ((tier === 'flagship' || homeType === 'house' || homeType === 'villa') && (colorTone === 'all' || colorTone === 'beige')) {
