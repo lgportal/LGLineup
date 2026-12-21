@@ -5,10 +5,11 @@
     hot: 'assets/stickers/hot.png',
     new: 'assets/stickers/new.png',
     new2026: 'assets/stickers/new2026.png',
+    new2027: 'assets/stickers/new2027.png',
     soon: 'assets/stickers/soon.png',
     dmx: 'assets/stickers/dmx.png',
   };
-  const STICKER_ALT = { hot: 'HOT', new: 'NEW!', new2026: 'NEW 2026', soon: 'COMING SOON', dmx: 'Chỉ có ở ĐMX' };
+  const STICKER_ALT = { hot: 'HOT', new: 'NEW!', new2026: 'NEW 2026', new2027: 'NEW 2027', soon: 'COMING SOON', dmx: 'Chỉ có ở ĐMX' };
 
   const CAT_ICON = {
     'tv': '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 20h8M12 17v3"/></svg>',
@@ -125,6 +126,7 @@
       { id: 'hot', label: `HOT (${cnt('hot')})`, n: cnt('hot') },
       { id: 'new', label: `NEW! (${cnt('new')})`, n: cnt('new') },
       { id: 'new2026', label: `NEW 2026 (${cnt('new2026')})`, n: cnt('new2026') },
+      { id: 'new2027', label: `NEW 2027 (${cnt('new2027')})`, n: cnt('new2027') },
       { id: 'soon', label: `COMING SOON (${cnt('soon')})`, n: cnt('soon') },
     ].filter(f => f.id === 'all' || f.n > 0);
 
@@ -132,7 +134,7 @@
   }
 
   function matchesFilter(p) {
-    if (['hot', 'new', 'new2026', 'soon'].includes(state.filter) && !(p.stickers || []).includes(state.filter)) return false;
+    if (['hot', 'new', 'new2026', 'new2027', 'soon'].includes(state.filter) && !(p.stickers || []).includes(state.filter)) return false;
     if (state.search.trim()) {
       const q = state.search.trim().toLowerCase();
       const hay = (p.name.join(' ') + ' ' + (p.specs || []).join(' ')).toLowerCase();

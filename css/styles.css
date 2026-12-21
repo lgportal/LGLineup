@@ -1661,7 +1661,7 @@ a.product-card:hover {
   color: var(--lg-white);
   background: var(--lg-red);
 }
-.eco-tag--new2026 { background: var(--lg-heritage); }
+.eco-tag--new2026, .eco-tag--new2027 { background: var(--lg-heritage); }
 .eco-tag--new { background: #D9381E; }
 
 .eco-model { font-family: "LG EI Headline", sans-serif; font-size: 16px; font-weight: 700; color: var(--lg-black); text-align: center; }

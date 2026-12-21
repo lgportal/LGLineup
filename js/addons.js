@@ -6,9 +6,10 @@
     hot: 'assets/stickers/hot.png',
     new: 'assets/stickers/new.png',
     new2026: 'assets/stickers/new2026.png',
+    new2027: 'assets/stickers/new2027.png',
     soon: 'assets/stickers/soon.png',
   };
-  const STICKER_LABEL = { hot: 'HOT', new: 'NEW!', new2026: 'NEW 2026', soon: 'COMING SOON' };
+  const STICKER_LABEL = { hot: 'HOT', new: 'NEW!', new2026: 'NEW 2026', new2027: 'NEW 2027', soon: 'COMING SOON' };
 
   const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmtPrice = n => n ? new Intl.NumberFormat('vi-VN').format(n) + ' ₫' : 'Chưa công bố';
@@ -106,6 +107,7 @@
 
     // Strong priority for HOT & NEW models per user requirement
     if (st.includes('hot')) score += 48;
+    if (st.includes('new2027')) score += 46;
     if (st.includes('new2026')) score += 44;
     if (st.includes('new')) score += 40;
     if (st.includes('soon')) score -= 18;
