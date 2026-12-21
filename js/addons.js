@@ -441,27 +441,6 @@
         </div>
       </div>
 
-      <div class="eco-insight-grid">
-        <div class="eco-color-analysis">
-          <div class="eco-analysis-head">
-            <span>📍 <strong>Phân tích thói quen &amp; khí hậu ${esc(reg.title)}</strong></span>
-            <span class="eco-harmony-badge">${esc(reg.sub)}</span>
-          </div>
-          <p class="eco-analysis-desc" style="margin-bottom:0;">${esc(reg.summary)}</p>
-        </div>
-
-        ${pickedItems.length ? `
-        <div class="eco-color-analysis">
-          <div class="eco-analysis-head">
-            <span>🎨 <strong>Phân tích phối màu nội thất</strong></span>
-            <span class="eco-harmony-badge">Hài hòa tone: ${matchedToneCount}/${pickedItems.length} model</span>
-          </div>
-          <p class="eco-analysis-desc">${colorAdviceMap[ecoState.colorTone]}</p>
-          <div class="eco-analysis-chips">${paletteSwatches}</div>
-        </div>
-        ` : ''}
-      </div>
-
       <div class="eco-summary-bar">
         <div>
           <strong>Hệ sinh thái LG đề xuất cho ${esc(reg.title)} (${selectedSlots.length} nhóm thiết bị)</strong>
