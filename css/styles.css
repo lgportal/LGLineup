@@ -1500,6 +1500,43 @@ a.product-card:hover {
 .eco-choice strong { display: block; font-size: 13px; color: var(--lg-black); }
 .eco-choice small { display: block; font-size: 11px; color: var(--lg-mid-2); }
 
+.eco-step-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.eco-bulk-btns { display: flex; gap: 6px; }
+.eco-mini-btn {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--lg-mid-1);
+  background: var(--lg-light-1);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--lg-dark-1);
+}
+.eco-mini-btn:hover { border-color: var(--lg-red); color: var(--lg-red); background: var(--lg-white); }
+
+.eco-insight-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.eco-insight-grid .eco-color-analysis { margin-bottom: 0; }
+
+.eco-card--advisory {
+  border-style: dashed;
+  border-color: var(--lg-mid-1);
+  background: #FCFBF8;
+}
+.eco-tag--region { background: var(--lg-dark-2); }
+
 .eco-room-pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .eco-color-row {
   display: grid;
@@ -1804,7 +1841,7 @@ a.product-card:hover {
   .addon-head { padding: 12px 14px; }
   .addon-title { font-size: 16px; }
   .addon-body { padding: 12px 12px 18px; }
-  .eco-choice-row, .eco-color-row { grid-template-columns: 1fr; }
+  .eco-choice-row, .eco-color-row, .eco-insight-grid { grid-template-columns: 1fr; }
   .cmp-selectors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .addon-btn span:last-child { font-size: 11px; }
 }
