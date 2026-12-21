@@ -91,7 +91,7 @@
     central: {
       title: 'Miền Trung',
       sub: 'Nắng gắt gió Lào · Mưa bão & Bền bỉ',
-      summary: 'Khách hàng Miền Trung thực tế, chú trọng "chắc – bền – tiết kiệm điện": ưu tiên Tủ lạnh Inverter giữ lạnh lâu & làm đá nhanh mùa nóng, Máy giặt & sấy 2-in-1 gọn bền cho mùa mưa bão dài ngày, và thiết bị công năng thực dụng, tối ưu chi phí vận hành.',
+      summary: 'Khách hàng Miền Trung ưu tiên giải pháp chống chọi mùa mưa bão và nắng gắt: phân khúc Cao cấp nổi bật với Tháp giặt sấy WashTower, phân khúc phổ thông/cân bằng ưu tiên Máy giặt & sấy 2-in-1 gọn bền; kết hợp Tủ lạnh 4 cánh giữ lạnh lâu & làm đá nhanh, TV OLED + Loa thanh thực dụng và Máy lạnh Dual Inverter chống ăn mòn hơi muối biển.',
       acAdvice: {
         headline: 'Máy lạnh LG Dual Inverter chống ăn mòn',
         bullets: ['Làm lạnh nhanh tức thì mùa nắng nóng gió Lào', 'Dàn tản nhiệt mạ vàng chống ăn mòn hơi muối biển', 'Vận hành bền bỉ, tiết kiệm điện năng tối đa'],
@@ -168,8 +168,17 @@
       if (/washtower|wt2517|wt1410|rx12vhp|rx best|styler|truesteam|ldt14|f53egr|lfd61|f58/i.test(text)) score += 22;
       if (/máy sấy|giặt & sấy/i.test(p.subcat)) score += 12;
     } else if (region === 'central') {
-      // Nắng nóng + mưa bão, thực tế bền bỉ tiết kiệm: Giặt & sấy 2-in-1, Inverter FD/B33, QNED/Soundbar thực dụng
-      if (/giặt & sấy|fx1414r3ka|fx1413r3ka|fx1412r3ka|f2515rntg|f56bg|f50bg|f40bg|lbb33|qned86|qned80|s70ty|s60tr|ms2535/i.test(text)) score += 22;
+      // Nắng nóng + mưa bão: Premium ưu tiên Tháp giặt sấy WashTower, thấp hơn ưu tiên Giặt & sấy 2-in-1; Tủ lạnh 4 cánh; TV OLED; Loa thanh thực dụng
+      if (p.catId === 'may-giat') {
+        if (tier === 'flagship') {
+          if (/washtower|wt2517|wt1410/i.test(text)) score += 35;
+        } else {
+          if (/giặt & sấy|fx1414r3ka|fx1413r3ka|fx1412r3ka|f2515rntg|fx1412d5g|fx1411d5g/i.test(text)) score += 32;
+        }
+      }
+      if (p.catId === 'tu-lanh' && /french door|4 cánh/i.test(p.subcat)) score += 26;
+      if (p.catId === 'tv' && /oled/i.test(text)) score += 24;
+      if (p.catId === 'loa' && /s70ty|sc9s|s60tr|s60t|loa thanh/i.test(text)) score += 20;
       if (/bơm nhiệt|inverter/i.test(text)) score += 10;
     } else if (region === 'south') {
       // Nắng nóng quanh năm, tiện nghi hiện đại: InstaView lấy nước đá ngoài, OLED evo, S95AR/SC9S/Stage501, CordZero A9T-ULTRA, AI DD cửa ngang
